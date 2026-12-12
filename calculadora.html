@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora: impostos ao comprar casa em Cabo Verde (2026) | Crioula Digital</title>
+<meta name="description" content="Calcule em segundos o ITI (na compra) e o IPI (anual) de uma casa ou terreno em Cabo Verde, com as regras de 2026.">
+<style>
+:root{--blue:#003893;--deep:#00255f;--yel:#f7d116;--red:#cf2027;--soft:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0b1d3a;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--blue);color:#fff;padding:30px 20px 26px;border-bottom:8px solid var(--red)}
+.w{max-width:720px;margin:0 auto;padding:0 20px}header .w{padding:0}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;text-decoration:none;color:#fff}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:16px 0 6px}
+h1 span{color:var(--yel)}
+.card{border:2px solid var(--blue);border-radius:12px;padding:18px;margin:22px 0;background:var(--soft)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:12px;border:1px solid #9fb3d9;border-radius:8px;background:#fff;min-height:48px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.box{background:#fff;border-radius:10px;padding:14px;border:1px solid #c9d6ee}
+.box b{display:block;font-size:26px;color:var(--blue)}
+.box small{color:#40506b}
+.btn{display:inline-block;padding:13px 20px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--yel);color:#0b1d3a;margin:6px 8px 0 0}
+.btn.b{background:var(--blue);color:#fff}
+.small{font-size:14px;color:#40506b;font-style:italic}
+footer{margin-top:36px;padding:22px 0;background:var(--deep);color:#fff;font-size:14px}footer a{color:var(--yel)}
+@media(max-width:520px){.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="/">CRIOULA DIGITAL</a>
+<h1>Quanto pago de impostos ao comprar casa em <span>Cabo Verde?</span></h1>
+<p style="margin:0">Regras de 2026: ITI na compra e IPI todos os anos.</p>
+</div></header>
+<main class="w">
+<div class="card">
+<div class="row">
+<div><label for="v">Preço do imóvel</label><input id="v" type="number" min="0" step="100" value="50000" inputmode="decimal"></div>
+<div><label for="m">Moeda</label><select id="m"><option value="EUR">Euros (€)</option><option value="CVE">Escudos (CVE)</option></select></div>
+</div>
+<label for="t">Tipo de imóvel</label>
+<select id="t"><option value="0.001">Casa ou apartamento</option><option value="0.0015">Terreno</option></select>
+<label for="p">Comprador ou vendedor num paraíso fiscal (regime fiscal privilegiado)?</label>
+<select id="p"><option value="0.01">Não</option><option value="0.03">Sim</option></select>
+<div class="res">
+<div class="box"><small>ITI, pago uma vez na compra</small><b id="iti">—</b><small id="iti2"></small></div>
+<div class="box"><small>IPI, por ano</small><b id="ipi">—</b><small id="ipi2"></small></div>
+</div>
+</div>
+<p><b>Atenção:</b> isto é uma estimativa. O imposto é calculado sobre o valor que as Finanças fixam para o imóvel, que pode ser diferente do preço. Prédios em ruína ou com fachada por acabar pagam IPI agravado. Conte também com escritura, registo e advogado.</p>
+<p><a class="btn" href="/guia.html">Ler o guia completo (grátis)</a><a class="btn b" href="https://m.me/CrioulaFashion.Shop">Quero um plano para o meu caso</a></p>
+<p class="small">Taxas segundo as Leis n.º 54/X/2025 e 55/X/2025, em vigor desde 1 de janeiro de 2026. 1 € = 110,265 CVE (câmbio fixo). Não é aconselhamento jurídico nem fiscal; confirme sempre com as Finanças ou um advogado em Cabo Verde.</p>
+</main>
+<footer><div class="w">© 2026 Crioula Digital · <a href="/">criouladigital.com</a> · <a href="/precos.html">Preços</a></div></footer>
+<script>
+const R=110.265,$=id=>document.getElementById(id);
+function f(x,c){return c==='EUR'?x.toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}):Math.round(x).toLocaleString('pt-PT')+' CVE'}
+function calc(){const c=$('m').value,v=Math.max(0,+$('v').value||0),o=c==='EUR'?'CVE':'EUR',k=c==='EUR'?R:1/R;
+const iti=v*+$('p').value,ipi=v*+$('t').value;
+$('iti').textContent=f(iti,c);$('iti2').textContent='≈ '+f(iti*k,o);
+$('ipi').textContent=f(ipi,c);$('ipi2').textContent='≈ '+f(ipi*k,o)}
+['v','m','t','p'].forEach(i=>$(i).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
