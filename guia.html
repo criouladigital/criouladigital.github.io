@@ -118,5 +118,25 @@ footer a{color:var(--yel)}
 <p class="small">Informação geral, atualizada em dezembro de 2026, preparada a partir de fontes oficiais e dos sites dos bancos. Não é aconselhamento jurídico nem financeiro; leis e condições podem mudar. Para contratos e escrituras, consulte um advogado em Cabo Verde.</p>
 </main>
 <footer><div class="w">© 2026 Crioula Digital · <a href="/">criouladigital.com</a> · <a href="https://www.facebook.com/CrioulaFashion.Shop">Facebook</a></div></footer>
-<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fala connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"QqVUgxgzcTJHXKcRsQiKCbMX",baseUrl:B})}})(document,"script");</script></body>
+<style>
+.badge{position:fixed;left:14px;bottom:14px;z-index:30;font-family:Figtree,system-ui,sans-serif}
+.badge>button{display:flex;align-items:center;gap:9px;background:#fff;color:#121212;border:0;border-radius:30px;padding:9px 16px 9px 12px;font:600 15px Figtree,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.22);cursor:pointer;min-height:44px}
+.badge>button svg{width:30px;height:23px;flex:none}
+.badge>button .tx{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;transition:max-width .35s,opacity .3s}
+.badge.mini>button{padding:9px 12px;gap:0}
+.badge.mini>button .tx{max-width:0;opacity:0}
+.badge.mini>button:hover{gap:9px;padding:9px 16px 9px 12px}.badge.mini>button:hover .tx{max-width:200px;opacity:1}
+.pop{position:absolute;left:0;bottom:60px;width:280px;background:#0d0e14;color:#f1eee8;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:15px;line-height:1.45;transform-origin:bottom left;animation:popin .35s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes popin{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.pop[hidden]{display:none}
+.pop .lg{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.pop .lg svg{width:84px;height:63px;filter:drop-shadow(0 0 10px rgba(36,67,255,.7))}
+.pop b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.pop b i{font-style:normal;color:#7d93ff}
+.pop p{margin:0 0 10px;color:#b9b5ad}
+.pop span{font-weight:600;color:#7d93ff}
+@media print{.badge{display:none}}
+</style>
+<div class="badge" id="badge"><div class="pop" id="pop" hidden><div class="lg"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#7d93ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#7d93ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><b>estúdio<i>/</i>ponte</b></div><p>Sites, redes sociais e WhatsApp automático para negócios com bom produto.</p><a href="https://estudioponte.pt" target="_blank" rel="noopener" style="display:inline-block;font-weight:600;color:#7d93ff;text-decoration:underline;text-underline-offset:3px;padding:6px 0">estudioponte.pt →</a></div><button id="bt" aria-expanded="false"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#2443ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><span class="tx"><span style="font-weight:500;opacity:.65">criado por</span> <b style="font-weight:800;letter-spacing:-.02em">estúdio<i style="font-style:normal;color:#2443ff">/</i>ponte</b></span></button></div>
+<script>(function(){var b=document.getElementById("badge"),bt=document.getElementById("bt"),p=document.getElementById("pop");bt.onclick=function(){p.hidden=!p.hidden;bt.setAttribute("aria-expanded",!p.hidden)};var u=function(){b.classList.toggle("mini",scrollY>120&&scrollY<document.body.scrollHeight-innerHeight-200)};addEventListener("scroll",u,{passive:true});u()})();</script><script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fala connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"QqVUgxgzcTJHXKcRsQiKCbMX",baseUrl:B})}})(document,"script");</script></body>
 </html>
